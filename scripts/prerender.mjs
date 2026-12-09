@@ -30,12 +30,12 @@ function buildHtml(route, rendered, isNotFound = false) {
   html = replaceMeta(html, 'property="og:title"', `<meta property="og:title" content="${escapeHtml(meta.title)}" />`);
   html = replaceMeta(html, 'property="og:description"', `<meta property="og:description" content="${escapeHtml(meta.description)}" />`);
   html = replaceMeta(html, 'property="og:image"', `<meta property="og:image" content="${escapeHtml(image)}" />`);
-  html = replaceMeta(html, 'property="og:image:alt"', `<meta property="og:image:alt" content="${escapeHtml(`Portfolio preview for ${meta.section} by Vijayarka Nanduri`)}" />`);
+  html = replaceMeta(html, 'property="og:image:alt"', `<meta property="og:image:alt" content="${escapeHtml(meta.imageAlt || `Portfolio preview for ${meta.section} by Vijayarka Nanduri`)}" />`);
   html = replaceMeta(html, 'name="twitter:card"', '<meta name="twitter:card" content="summary_large_image" />');
   html = replaceMeta(html, 'name="twitter:title"', `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`);
   html = replaceMeta(html, 'name="twitter:description"', `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`);
   html = replaceMeta(html, 'name="twitter:image"', `<meta name="twitter:image" content="${escapeHtml(image)}" />`);
-  html = replaceMeta(html, 'name="twitter:image:alt"', `<meta name="twitter:image:alt" content="${escapeHtml(`Portfolio preview for ${meta.section} by Vijayarka Nanduri`)}" />`);
+  html = replaceMeta(html, 'name="twitter:image:alt"', `<meta name="twitter:image:alt" content="${escapeHtml(meta.imageAlt || `Portfolio preview for ${meta.section} by Vijayarka Nanduri`)}" />`);
   if (isNotFound) {
     html = html.replace('</head>', '    <meta name="robots" content="noindex, nofollow" />\n  </head>');
   } else {
@@ -51,6 +51,22 @@ function buildHtml(route, rendered, isNotFound = false) {
     };
     const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
     html = html.replace('</head>', `    <script type="application/ld+json">${jsonLd}</script>\n  </head>`);
+  } else if (!isNotFound && route.startsWith('/projects/')) {
+    const project = rendered.project;
+    if (project) {
+      const projectData = {
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        name: project.title,
+        description: meta.description,
+        url: canonical,
+        creator: { '@type': 'Person', name: 'Vijayarka Nanduri', url: `${origin}/about/` },
+        genre: project.category,
+        keywords: meta.keywords,
+      };
+      const jsonLd = JSON.stringify(projectData).replace(/</g, '\\u003c');
+      html = html.replace('</head>', `    <script type="application/ld+json">${jsonLd}</script>\n  </head>`);
+    }
   }
   return html;
 }

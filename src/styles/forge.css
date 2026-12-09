@@ -437,3 +437,38 @@ body.motion-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0
   .hero-sculpture.is-ready .hero-sketch { opacity: 1; }
   .hero-sculpture.is-ready .hero-sculpture-canvas { opacity: .32; }
 }
+
+
+/* Final polish: a tighter editorial rhythm across every room. */
+.section-pad { padding-top: clamp(60px, 7vw, 102px); padding-bottom: clamp(60px, 7vw, 102px); }
+.page-wrap { width: min(100% - 64px, var(--content-max)); }
+.section-heading { margin-bottom: 32px; gap: 30px; }
+.project-grid { gap: 14px; }
+.project-card-body { padding: 14px 16px 15px; }
+.card-eyebrow { margin-top: 12px; }
+.card-summary { margin: 8px 0 13px; line-height: 1.6; }
+.page-intro { padding-top: 68px; padding-bottom: 42px; }
+.project-detail-hero { padding-top: 34px; padding-bottom: 60px; gap: 6vw; }
+.detail-columns { padding-top: 58px; padding-bottom: 72px; gap: 7vw; }
+.case-notes { gap: 14px; padding: 42px 0 50px; }
+.related-projects { padding-top: 58px; padding-bottom: 78px; }
+.research-item { padding-top: 30px; padding-bottom: 34px; }
+.research-footnote { padding-bottom: 72px; }
+.creative-grid { padding-top: 34px; padding-bottom: 62px; gap: 16px; }
+.creative-extra { padding-top: 36px; padding-bottom: 72px; gap: 52px; }
+.about-statement { padding-top: 54px; padding-bottom: 62px; gap: 6vw; }
+.about-pillars { padding-top: 38px; padding-bottom: 58px; gap: 14px; }
+.contact-grid { padding-top: 48px; padding-bottom: 58px; gap: 7vw; }
+@media (max-width: 720px) {
+  .page-wrap { width: min(100% - 40px, var(--content-max)); }
+  .section-pad { padding-top: 54px; padding-bottom: 54px; }
+  .page-intro { padding-top: 52px; padding-bottom: 32px; }
+  .section-heading { margin-bottom: 24px; gap: 18px; }
+  .project-detail-hero { padding-top: 28px; padding-bottom: 46px; gap: 28px; }
+  .detail-columns { padding-top: 44px; padding-bottom: 56px; gap: 42px; }
+  .case-notes { padding: 34px 0 38px; gap: 12px; }
+  .related-projects { padding-top: 46px; padding-bottom: 58px; }
+  .creative-extra { padding-top: 28px; padding-bottom: 56px; gap: 36px; }
+  .about-statement { padding-top: 42px; padding-bottom: 48px; gap: 36px; }
+  .contact-grid { padding-top: 38px; padding-bottom: 46px; gap: 36px; }
+}

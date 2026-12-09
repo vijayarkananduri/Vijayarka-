@@ -1,7 +1,8 @@
 import { getProject, projects } from './data/projects';
 import { research } from './data/content';
+import { getProjectAsset } from './data/projectAssets';
 
-export type PageMeta = { title: string; description: string; section: string; image?: string; keywords?: string[] };
+export type PageMeta = { title: string; description: string; section: string; image?: string; imageAlt?: string; keywords?: string[] };
 
 const fallback: PageMeta = {
   title: 'Vijayarka Nanduri | Research, Software & Stories',
@@ -18,13 +19,23 @@ function shortDescription(text: string, max = 150): string {
   return `${cut.slice(0, wordBoundary > 100 ? wordBoundary : max - 1).trimEnd()}…`;
 }
 
+function projectDescription(project: NonNullable<ReturnType<typeof getProject>>): string {
+  return shortDescription(project.summary || project.story || project.eyebrow || `${project.title} is a ${project.category.toLowerCase()} project by Vijayarka Nanduri.`);
+}
+
+function projectImage(project: NonNullable<ReturnType<typeof getProject>>): string {
+  const hero = getProjectAsset(project.slug).hero;
+  const basePath = import.meta.env.BASE_URL === '/' ? '' : import.meta.env.BASE_URL.replace(/\/$/, '');
+  return hero?.startsWith(basePath) ? hero.slice(basePath.length) : hero || '/social-card.png?v=2';
+}
+
 export function getPageMeta(rawPath: string): PageMeta {
   const path = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
   if (path === '/') return fallback;
   if (path === '/projects/') return { title: 'Projects | Apps & Experiments by Vijayarka Nanduri', description: 'Explore 21 apps, Android projects, web tools, and experiments by Vijayarka Nanduri, from adaptive habit tracking to playful software.', section: 'Projects', image: '/social-card.png?v=2', keywords: ['Vijayarka Nanduri', 'Android apps', 'web projects', 'software experiments', 'privacy-minded tools', 'adaptive interfaces'] };
   if (path.startsWith('/projects/')) {
     const project = getProject(path.split('/')[2]);
-    if (project) return { title: `${project.title} Project | Vijayarka Nanduri`, description: shortDescription(project.summary), section: 'Projects', image: '/social-card.png?v=2', keywords: [...new Set([project.title, 'Vijayarka Nanduri', project.category, project.platform.split(' · ')[0] || 'software', 'project design'])] };
+    if (project) return { title: `${project.title} — ${project.eyebrow || 'Project study'} | Vijayarka Nanduri`, description: projectDescription(project), section: 'Projects', image: projectImage(project), imageAlt: `${project.title} project visual`, keywords: [...new Set([project.title, 'Vijayarka Nanduri', project.category, project.platform.split(' · ')[0] || 'software', 'project design', 'independent software'])] };
   }
   if (path === '/research/') return { title: 'Research | HCI, Adaptive Interfaces & AI', description: 'Read three preprints by Vijayarka Nanduri on adaptive interfaces, machine-learning explanations, and emotion-aware writing tools.', section: 'Research', image: '/social-card.png?v=2', keywords: ['Vijayarka Nanduri', 'human-computer interaction', 'adaptive interfaces', 'Alive UI', 'machine learning', 'research preprints'] };
   if (path.startsWith('/research/')) {
