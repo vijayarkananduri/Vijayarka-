@@ -5,6 +5,7 @@ import './styles/site.css';
 import './styles/forge.css';
 import './styles/scrap.css';
 import './styles/theme.css';
+import './styles/project-media.css';
 import '@fontsource/reenie-beanie/400.css';
 import '@fontsource-variable/syne';
 import '@fontsource-variable/manrope';

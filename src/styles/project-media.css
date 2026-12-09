@@ -1,0 +1,19 @@
+/* Hybrid project visuals: real evidence first, authored studies for the gaps. */
+.visual-art-frame { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; isolation: isolate; }
+.visual-art-frame::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(135deg, rgba(255,255,255,.12), transparent 48%, rgba(15,12,10,.2)); }
+.project-media { display: block; width: 100%; height: 100%; border: 0; object-position: center; transition: transform .55s var(--ease-cinematic), filter .45s; }
+.project-media-cover { object-fit: cover; }
+.project-media-contain { width: auto; max-width: 74%; object-fit: contain; padding: 18px 0; filter: drop-shadow(11px 12px 0 rgba(38,27,19,.16)); }
+.project-media-support { position: absolute; z-index: 1; right: 7%; bottom: -7%; width: 25%; height: 62%; object-fit: contain; filter: drop-shadow(8px 9px 0 rgba(38,27,19,.18)); transform: rotate(4deg); }
+.project-card-link:hover .project-media { transform: scale(1.025); }
+.project-card-link:hover .project-media-support { transform: rotate(4deg) translateY(-4px); }
+.visual-source-stamp { position: absolute; z-index: 3; top: 14px; left: 14px; padding: 5px 7px; border: 1px solid rgba(255,248,232,.42); color: rgba(255,248,232,.86); background: rgba(24,20,17,.34); backdrop-filter: blur(8px); font: 500 7px/1 var(--font-mono); letter-spacing: .1em; }
+.visual-source-live-capture .project-media-cover, .visual-source-research-visual .project-media-cover { object-position: center top; }
+.visual-source-custom-artwork { background: var(--art-bg, #7e796e); }
+.visual-source-custom-artwork .project-art { width: 100%; height: 100%; }
+.visual-source-custom-artwork .project-art-mark { animation: art-settle .72s var(--ease-cinematic) both; }
+@media (max-width: 760px) {
+  .project-media-contain { max-width: 82%; padding: 14px 0; }
+  .project-media-support { right: 4%; width: 24%; }
+  .visual-source-stamp { top: 10px; left: 10px; font-size: 6px; }
+}

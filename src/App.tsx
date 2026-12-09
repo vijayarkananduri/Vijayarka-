@@ -1,8 +1,9 @@
 import React, { CSSProperties, useEffect, useRef, useState } from 'react';
 import { projects, getProject, Project } from './data/projects';
 import { creative, profiles, research } from './data/content';
-import { CreativeArtwork, ForgeMark, IntroArtwork, ProjectArtwork } from './Artwork';
+import { CreativeArtwork, ForgeMark, IntroArtwork } from './Artwork';
 import { HeroSculpture } from './HeroSculpture';
+import { ProjectVisual } from './ProjectVisual';
 
 const navItems = [
   { label: 'Projects', href: '/projects/' },
@@ -207,7 +208,7 @@ function RoomCTA({ eyebrow, title, copy, label }: { eyebrow: string; title: Reac
 
 function VisualTile({ project, large = false }: { project: Project; large?: boolean }) {
   return <div className={`visual-tile visual-${project.palette} ${large ? 'visual-large' : ''}`} aria-hidden="true">
-    <ProjectArtwork project={project} large={large} />
+    <ProjectVisual project={project} large={large} />
     <span className="tile-label">{project.platform}</span><span className="tile-index">{String(project.sort).padStart(2, '0')}</span>
   </div>;
 }
